@@ -25,6 +25,8 @@ class MNISTDataset(Dataset):
 
 def get_dataloaders(root: str = "data", batch_size: int = 64):
     """Return (train_loader, test_loader)."""
-    train_loader = DataLoader(MNISTDataset(root, train=True), batch_size=batch_size, shuffle=True)
+    train_loader = DataLoader(
+        MNISTDataset(root, train=True), batch_size=batch_size, shuffle=True
+    )
     test_loader = DataLoader(MNISTDataset(root, train=False), batch_size=batch_size)
     return train_loader, test_loader

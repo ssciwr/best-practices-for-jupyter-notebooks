@@ -13,7 +13,9 @@ from jupyter_ssc_compact_course import datasets
 
 def fake_mnist(root, train, download, transform):
     """Stand-in for torchvision.datasets.MNIST: 20 random 1x28x28 images, labels 0-9."""
-    return tv_datasets.FakeData(size=20, image_size=(1, 28, 28), num_classes=10, transform=transform)
+    return tv_datasets.FakeData(
+        size=20, image_size=(1, 28, 28), num_classes=10, transform=transform
+    )
 
 
 @pytest.fixture
@@ -36,7 +38,7 @@ def test_dataset_item_shape_and_label(no_download):
 
 
 def test_dataloaders_yield_batches(no_download):
-    train_loader, test_loader = datasets.get_dataloaders(batch_size=8)
+    train_loader, _ = datasets.get_dataloaders(batch_size=8)
     images, labels = next(iter(train_loader))
 
     assert images.shape == (8, 1, 28, 28)
