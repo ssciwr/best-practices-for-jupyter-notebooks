@@ -1,0 +1,16 @@
+# Checks that run automatically on every `git commit`.
+# One-time setup: `pre-commit install` (see README). Run on everything: `pre-commit run --all-files`
+repos:
+  # Strip outputs and execution counts from notebooks so that only the code is committed
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
+    hooks:
+      - id: nbstripout
+
+  # Ruff: linter (with automatic fixes) and formatter, for .py files and notebooks
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
