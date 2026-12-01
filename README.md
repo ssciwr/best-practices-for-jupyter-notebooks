@@ -10,7 +10,7 @@ This repository contains the materials for the SSC Compact Course "Sustainable d
 
 ## Content and structure
 
-- slides/ : contains the slides for the course as embedded html. Link to the slides can be found on the github repository page on the top right corner in the "About" section.
+- index.html : contains the slides for the course as embedded html. Link to the slides can be found on the github repository page on the top right corner in the "About" section.
 - notebooks/ : contains an example jupyter notebook for the course showcasing some of the topics covered in the course.
 - src/jupyter_ssc_compact_course/ : contains the source code modules used by the example notebook.
 Use uv to install the package in your local environment:
