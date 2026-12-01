@@ -1,0 +1,7 @@
+data
+lightning_logs
+.ipynb_checkpoints
+.venv
+.coverage
+__pycache__
+*.chat
