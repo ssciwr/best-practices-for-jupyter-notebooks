@@ -1,0 +1,46 @@
+# Runs the test suite with a coverage report on GitHub Actions.
+name: Tests
+
+# Triggers: every push to main and every pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # A single job that installs the project and runs pytest
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Get the repository contents
+      - uses: actions/checkout@v4
+
+      # uv manages Python and the dependencies; the caching speeds up repeated runs
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      # The notebook uses matplotlib with text.usetex=True, which needs a LaTeX installation
+      - name: Install LaTeX
+        run: >
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          texlive-latex-base texlive-latex-extra texlive-fonts-recommended cm-super dvipng
+
+      # Create the environment from uv.lock, including all optional extras (see pyproject.toml)
+      - name: Install dependencies
+        run: uv sync --extra all
+
+      # Run tests/ and print a coverage table (with missing line numbers) in the log.
+      # The job fails if any test fails.
+      - name: Run tests with coverage report
+        run: >
+          uv run pytest
+          --cov=src/jupyter_ssc_compact_course
+          --cov-report=term-missing
+          tests
+
+      # Run the example notebook top to bottom with nbval and fail on any cell that raises an error.
+      # --nbval-lax only checks that cells execute; their outputs (timings, training logs) are not compared.
+      - name: Test notebooks with nbval
+        run: uv run pytest --nbval-lax notebooks/example.ipynb
