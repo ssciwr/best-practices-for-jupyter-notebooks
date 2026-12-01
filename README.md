@@ -4,4 +4,12 @@
 # Materials for the SSC Compact Course "Sustainable development with Jupyter Notebooks"
 
 
+## Purpose
+This repository contains the materials for the SSC Compact Course "Sustainable development with Jupyter Notebooks" offered by the Heidelberg University Scientific Software Center (SSC). The course is designed to provide participants with practical skills in using Jupyter Notebooks for sustainable development research and analysis.
 
+
+## Content
+
+## Structure
+
+## How to use the materials
