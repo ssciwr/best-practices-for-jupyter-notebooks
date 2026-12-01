@@ -3,7 +3,7 @@
 name = "jupyter-ssc-compact-course"
 version = "0.1.0"
 description = "Materials for the 'Sustainable development with jupyter notebooks' SSC compact course"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 readme = "README.md"
 # Core dependencies: always installed, e.g. via `uv sync` or `pip install .`
 dependencies = [
